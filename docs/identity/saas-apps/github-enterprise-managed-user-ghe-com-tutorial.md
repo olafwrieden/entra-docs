@@ -3,7 +3,8 @@ title: Configure GitHub Enterprise Managed User - GHE.com for Single sign-on wit
 description: Learn how to configure single sign-on between Microsoft Entra ID and GitHub Enterprise Managed User - GHE.com.
 
 ms.topic: how-to
-ms.date: 06/28/2024
+ms.date: 12/07/2026
+ai-usage: ai-assisted
 # Customer intent: As an IT administrator, I want to learn how to configure single sign-on between Microsoft Entra ID and GitHub Enterprise Managed User so that I can control who has access to GitHub Enterprise Managed User, enable automatic sign-in with Microsoft Entra accounts, and manage my accounts in one central location.
 --- 
 
@@ -14,6 +15,10 @@ In this article,  you learn how to integrate GitHub Enterprise Managed User with
 * Control in Microsoft Entra ID who has access to GitHub Enterprise Managed User.
 * Enable your users to be automatically signed-in to GitHub Enterprise Managed User with their Microsoft Entra accounts.
 * Manage your accounts in one central location.
+
+This article covers enterprise-level SSO for Enterprise Managed Users on GHE.com.
+
+[!INCLUDE [github-sso-scenarios](~/identity/saas-apps/includes/github-sso-scenarios.md)]
 
 ## Prerequisites
 

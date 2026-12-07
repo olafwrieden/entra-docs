@@ -3,7 +3,8 @@ title: Configure GitHub Enterprise Cloud - Enterprise Account for Single sign-on
 description: Learn how to configure single sign-on between Microsoft Entra ID and GitHub Enterprise Cloud - Enterprise Account.
 
 ms.topic: how-to
-ms.date: 03/25/2025
+ms.date: 12/07/2026
+ai-usage: ai-assisted
 # Customer intent: As an IT administrator, I want to learn how to configure single sign-on between Microsoft Entra ID and GitHub Enterprise Cloud - Enterprise Account so that I can control who has access to GitHub Enterprise Cloud - Enterprise Account, enable automatic sign-in with Microsoft Entra accounts, and manage my accounts in one central location.
 --- 
 
@@ -12,6 +13,10 @@ ms.date: 03/25/2025
 In this article,  you learn how to set up a Microsoft Entra SAML integration with a GitHub Enterprise Cloud - Enterprise Account. When you integrate GitHub Enterprise Cloud - Enterprise Account with Microsoft Entra ID, you can:
 
 * Control in Microsoft Entra ID who has access to a GitHub Enterprise Account and any organizations within the Enterprise Account.
+
+This article covers enterprise-level SSO for GitHub enterprises with personal accounts.
+
+[!INCLUDE [github-sso-scenarios](~/identity/saas-apps/includes/github-sso-scenarios.md)]
 
 ## Prerequisites
 
