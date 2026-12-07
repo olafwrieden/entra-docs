@@ -5,29 +5,30 @@ ms.topic: how-to
 ms.date: 03/25/2025
 ms.custom: sfi-image-nochange
 # Customer intent: As an IT administrator, I want to learn how to configure single sign-on between Microsoft Entra ID and GitHub so that I can control who has access to GitHub, enable automatic sign-in with Microsoft Entra accounts, and manage my accounts in one central location.
---- 
+---
 
 # Configure a GitHub Enterprise Cloud Organization for Single sign-on with Microsoft Entra ID
 
-In this article,  you learn how to integrate a GitHub Enterprise Cloud **Organization** with Microsoft Entra ID. When you integrate a GitHub Enterprise Cloud Organization with Microsoft Entra ID, you can:
+In this article, you learn how to integrate a GitHub Enterprise Cloud **Organization** with Microsoft Entra ID. When you integrate a GitHub Enterprise Cloud Organization with Microsoft Entra ID, you can:
 
-* Control in Microsoft Entra ID who has access to your GitHub Enterprise Cloud Organization.
-* Manage access to your GitHub Enterprise Cloud Organization in one central location.
+- Control in Microsoft Entra ID who has access to your GitHub Enterprise Cloud Organization.
+- Manage access to your GitHub Enterprise Cloud Organization in one central location.
 
 ## Prerequisites
 
 The scenario outlined in this article assumes that you already have the following prerequisites:
 
 [!INCLUDE [common-prerequisites.md](~/identity/saas-apps/includes/common-prerequisites.md)]
-* A GitHub organization created in [GitHub Enterprise Cloud](https://help.github.com/articles/github-s-products/#github-enterprise), which requires the [GitHub Enterprise billing plan](https://help.github.com/articles/github-s-billing-plans/#billing-plans-for-organizations).
+
+- A GitHub organization created in [GitHub Enterprise Cloud](https://help.github.com/articles/github-s-products/#github-enterprise), which requires the [GitHub Enterprise billing plan](https://help.github.com/articles/github-s-billing-plans/#billing-plans-for-organizations).
 
 ## Scenario description
 
-In this article,  you configure and test Microsoft Entra single sign-on in a test environment.
+In this article, you configure and test Microsoft Entra single sign-on in a test environment.
 
-* GitHub supports **SP** initiated SSO.
+- GitHub supports **SP** initiated SSO.
 
-* GitHub supports [**Automated** user provisioning (organization invitations)](github-provisioning-tutorial.md).
+- GitHub supports [**Automated** user provisioning (organization invitations)](github-provisioning-tutorial.md).
 
 ## Adding GitHub from the gallery
 
@@ -36,9 +37,13 @@ To configure the integration of GitHub into Microsoft Entra ID, you need to add 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](~/identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
 1. Browse to **Entra ID** > **Enterprise apps** > **New application**.
 1. In the **Add from the gallery** section, type **GitHub** in the search box.
-1. Select **GitHub Enterprise Cloud - Organization** from results panel and then add the app. Wait a few seconds while the app is added to your tenant.
+1. Select **GitHub Enterprise Cloud - Organization** from results panel, and then create the app.  
+   Wait a few seconds while the app is added to your tenant.
 
- [!INCLUDE [sso-wizard.md](~/identity/saas-apps/includes/sso-wizard.md)]
+> [!TIP]
+> Rename the enterprise application to include your GitHub organization name. This helps you distinguish applications when you configure organization-level Microsoft Entra SSO for multiple GitHub organizations. To rename an Enterprise Application after creation, select **Properties**, update **Name**, and select **Save**.
+
+[!INCLUDE [sso-wizard.md](~/identity/saas-apps/includes/sso-wizard.md)]
 
 <a name='configure-and-test-azure-ad-sso-for-github'></a>
 
@@ -49,10 +54,10 @@ Configure and test Microsoft Entra SSO with GitHub using a test user called **B.
 To configure and test Microsoft Entra SSO with GitHub, perform the following steps:
 
 1. **[Configure Microsoft Entra SSO](#configure-azure-ad-sso)** - to enable your users to use this feature.
-    1. **Create a Microsoft Entra test user** - to test Microsoft Entra single sign-on with B.Simon.
-    1. **Assign the Microsoft Entra test user** - to enable B.Simon to use Microsoft Entra single sign-on.
+   1. **Create a Microsoft Entra test user** - to test Microsoft Entra single sign-on with B.Simon.
+   1. **Assign the Microsoft Entra test user** - to enable B.Simon to use Microsoft Entra single sign-on.
 1. **[Configure GitHub SSO](#configure-github-sso)** - to configure the single sign-on settings on application side.
-    1. **[Create GitHub test user](#create-github-test-user)** - to have a counterpart of B.Simon in GitHub that's linked to the Microsoft Entra representation of user.
+   1. **[Create GitHub test user](#create-github-test-user)** - to have a counterpart of B.Simon in GitHub that's linked to the Microsoft Entra representation of user.
 1. **[Test SSO](#test-sso)** - to verify whether the configuration works.
 
 <a name='configure-azure-ad-sso'></a>
@@ -62,7 +67,7 @@ To configure and test Microsoft Entra SSO with GitHub, perform the following ste
 Follow these steps to enable Microsoft Entra SSO.
 
 1. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as at least a [Cloud Application Administrator](~/identity/role-based-access-control/permissions-reference.md#cloud-application-administrator).
-1. Browse to **Entra ID** > **Enterprise apps** > **GitHub** > **Single sign-on**.
+1. Browse to **Entra ID** > **Enterprise applications** > **GitHub Enterprise Cloud - Organization** (or the name you assigned if you renamed the application) > **Single sign-on**.
 1. On the **Select a single sign-on method** page, select **SAML**.
 1. On the **Set up single sign-on with SAML** page, select the pencil icon for **Basic SAML Configuration** to edit the settings.
 
@@ -70,71 +75,67 @@ Follow these steps to enable Microsoft Entra SSO.
 
 1. On the **Basic SAML Configuration** section, enter the values for the following fields:
 
-    a. In the **Identifier (Entity ID)** text box, type a URL using the following pattern:
-    `https://github.com/orgs/<Organization ID>`
+   a. In the **Identifier (Entity ID)** text box, type a URL using the following pattern:
+   `https://github.com/orgs/<Organization ID>`
 
-    b. In the **Reply URL** text box, type a URL using the following pattern:
-    `https://github.com/orgs/<Organization ID>/saml/consume`
+   b. In the **Reply URL** text box, type a URL using the following pattern:
+   `https://github.com/orgs/<Organization ID>/saml/consume`
 
-    c. In the **Sign on URL** text box, type a URL using the following pattern:
-    `https://github.com/orgs/<Organization ID>/sso`
+   c. In the **Sign on URL** text box, type a URL using the following pattern:
+   `https://github.com/orgs/<Organization ID>/sso`
 
-	> [!NOTE]
-	> Please note that these aren't the real values. You have to update these values with the actual Identifier,Reply URL and Sign on URL. Here we suggest you to use the unique value of string in the Identifier. Go to GitHub Admin section to retrieve these values.
+   > [!NOTE]
+   > Please note that these aren't the real values. You have to update these values with the actual Identifier, Reply URL, and Sign on URL. You can retrieve the organization ID from your GitHub organization's URL. For example:`https://github.com/organizations/<Organization ID>`
 
-5. Your GitHub application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes, whereas **Unique User Identifier (Name ID)** is mapped with **user.userprincipalname**. GitHub application expects **Unique User Identifier (Name ID)** to be mapped with **user.mail**, so you need to edit the attribute mapping by selecting **Edit** icon and change the attribute mapping.
+1. Your GitHub application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes, whereas **Unique User Identifier (Name ID)** is mapped with **user.userprincipalname**. GitHub application expects **Unique User Identifier (Name ID)** to be mapped with **user.mail**, so you need to edit the attribute mapping by selecting **Edit** icon and change the attribute mapping.
 
-	![Screenshot that shows the "User Attributes" section with the "Edit" icon selected.](common/edit-attribute.png)
+   ![Screenshot that shows the "User Attributes" section with the "Edit" icon selected.](common/edit-attribute.png)
 
-6. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
+1. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
 
-	![The Certificate download link](common/certificatebase64.png)
+   ![The Certificate download link](common/certificate-base64.png)
 
-7. On the **Set up GitHub** section, copy the appropriate URL(s) as per your requirement.
+1. On the **Set up GitHub** section, copy the appropriate URL(s) as per your requirement.
 
-	![Copy configuration URLs](common/copy-configuration-urls.png)
-
-<a name='create-an-azure-ad-test-user'></a>
+   ![Copy configuration URLs](common/copy-configuration-urls.png)
+   <a name='create-an-azure-ad-test-user'></a>
 
 [!INCLUDE [create-assign-users-sso.md](~/identity/saas-apps/includes/create-assign-users-sso.md)]
 
 ## Configure GitHub SSO
 
-1. In a different web browser window, sign into your GitHub organization site as an administrator.
+1. In a different web browser window, sign into your GitHub Organization as an administrator.
 
-2. Navigate to **Settings** and select **Security**.
+2. Navigate to **Settings** and select **Authentication Security**.
 
-    ![Screenshot that shows the GitHub "Organization settings" menu with "Security" selected.](./media/github-tutorial/security.png)
+   ![Screenshot that shows the GitHub "Organization settings" menu with "Advanced Security" selected.](./media/github-tutorial/authentication-security.png)
 
-3. Check the **Enable SAML authentication** box, revealing the Single Sign-on configuration fields, perform the following steps:
+3. Check the **Enable SAML authentication** box, revealing the Single Sign-on configuration fields, including the organization's **Assertion Consumer Service URL** (the Reply URL you constructed earlier):
 
-    ![Screenshot that shows the "S A M L single sign-on" section with "Enable S A M L authentication" with U R L text boxes highlighted.](./media/github-tutorial/authentication.png)
-
-    a. Copy **single sign-on URL** value and paste this value into the **Sign on URL** text box in the **Basic SAML Configuration**.
-    
-    b. Copy **assertion consumer service URL** value and paste this value into the **Reply URL** text box in the **Basic SAML Configuration**.
+   ![Screenshot that shows the "SAML single sign-on" section with "Enable SAML authentication" and assertion consumer service URL highlighted.](./media/github-tutorial/authentication.png)
 
 4. Configure the following fields:
 
-    ![Screenshot that shows the "Sign on URL", "Issuer", and "Public certificate" text boxes.](./media/github-tutorial/configure.png)
+   ![Highlighted "Sign on URL", "Issuer", "Public certificate", and pencil icon fields](media/github-tutorial/configure.png)
 
-    a. In the **Sign on URL** textbox, paste **Login URL** value which you copied previously.
+   a. In the **Sign on URL** textbox, paste **Login URL** value which you copied previously.
 
-    b. In the **Issuer** textbox, paste **Microsoft Entra Identifier** value which you copied previously.
+   b. In the **Issuer** textbox, paste **Microsoft Entra Identifier** value which you copied previously.
 
-    c. Open the downloaded certificate from Azure portal in notepad, paste the content into the **Public Certificate** textbox.
+   c. Open the downloaded certificate from Azure Portal in Notepad (or another text editor), paste the content into the **Public Certificate** textbox.
 
-    d. Select **Edit** icon to edit the **Signature Method** and **Digest Method** from **RSA-SHA1** and **SHA1** to **RSA-SHA256** and **SHA256** as shown below.
-    
-    e. Update the **assertion consumer service URL (Reply URL)** from the default URL so that it the URL in GitHub matches the URL in the Azure app registration.
+   d. Select **Edit** icon to edit the **Signature Method** and **Digest Method** from **RSA-SHA1** and **SHA1** to **RSA-SHA256** and **SHA256** as shown below.
 
-    ![Screenshot that shows the image.](./media/github-tutorial/certificate.png)
+   ![Screenshot reading "Your SAML provider is using the RSA-SHA256 Signature Method and the SHA256 Digest Method." where the Signature Method and Digest Method dropdowns are highlighted](./media/github-tutorial/certificate.png)
 
 5. Select **Test SAML configuration** to confirm that no validation failures or errors during SSO.
 
-    ![Screenshot that shows the Settings.](./media/github-tutorial/test.png)
+   ![Screenshot that shows the Settings.](./media/github-tutorial/test.png)
 
-6. Select **Save**
+   > [!IMPORTANT]
+   > For this test to succeed, the user signing in must be assigned to the enterprise application through **Manage** > **Users and groups**, either directly or through an assigned group. Alternatively, set **Assignment required?** to **No** under **Manage** > **Properties** to allow unassigned users to sign in. Users with the Global Administrator role are exempt from this assignment requirement.
+
+6. Select **Save** to apply the SAML configuration.
 
 > [!NOTE]
 > Single sign-on in GitHub authenticates to a specific organization in GitHub and doesn't replace the authentication of GitHub itself. Therefore, if the user's github.com session has expired, you may be asked to authenticate with GitHub's ID/password during the single sign-on process.
@@ -145,38 +146,36 @@ The objective of this section is to create a user called Britta Simon in GitHub.
 
 **If you need to create user manually, perform following steps:**
 
-1. Log in to your GitHub company site as an administrator.
+1. Log in to your GitHub Organization as an administrator.
 
-2. Select **People**.
+2. Select **People** > **Invite member**.
 
-    ![Screenshot shows the GitHub site with People selected.](./media/github-tutorial/people.png "People")
+   ![Screenshot shows the GitHub Organization with People tab and Invite member option selected.](./media/github-tutorial/people-invite-member.png "People")
 
-3. Select **Invite member**.
+3. On the **Invite member** dialog page, perform the following steps:
 
-    ![Screenshot that shows the Invite Users.](./media/github-tutorial/invite-member.png "Invite Users")
+   a. In the **Email** textbox, type the email address of Britta Simon's account and click **Invite**.
 
-4. On the **Invite member** dialog page, perform the following steps:
+   ![Screenshot that shows the Invite People.](./media/github-tutorial/invite-member.png "Invite People")
 
-    a. In the **Email** textbox, type the email address of Britta Simon account.
+   b. Select **Send invitation**.
 
-    ![Screenshot that shows the Invite People.](./media/github-tutorial/email-box.png "Invite People")
+   ![Screenshot that shows the "Invite member" dialog page with "Member" selected and the "Send invitation" button selected.](./media/github-tutorial/send-invitation.png "Invite People")
 
-    b. Select **Send Invitation**.
+   > [!NOTE]
+   > The Microsoft Entra account holder will receive an email and follow a link to confirm their account before it becomes active.
 
-    ![Screenshot that shows the "Invite member" dialog page with "Member" selected and the "Send invitation" button selected.](./media/github-tutorial/send-invitation.png "Invite People")
+## Test SSO
 
-    > [!NOTE]
-    > The Microsoft Entra account holder will receive an email and follow a link to confirm their account before it becomes active.
+In this section, you test your Microsoft Entra single sign-on configuration:
 
-## Test SSO 
+- Browse to **Entra ID** > **Enterprise applications** > **GitHub Enterprise Cloud - Organization** (or the name you assigned if you renamed the application) > **Single sign-on**.
 
-In this section, you test your Microsoft Entra single sign-on configuration with following options. 
+- Select **Test this application**, and **Test sign in** - this option redirects to the GitHub Sign-on URL where you can initiate the login flow.
 
-* Select **Test this application**, this option redirects to GitHub Sign-on URL where you can initiate the login flow. 
+- Go to your organization's GitHub Sign-on URL directly and initiate the login flow from there.
 
-* Go to GitHub Sign-on URL directly and initiate the login flow from there.
-
-* You can use Microsoft My Apps. When you select the GitHub tile in the My Apps, this option redirects to GitHub Sign-on URL. For more information about the My Apps, see [Introduction to the My Apps](https://support.microsoft.com/account-billing/sign-in-and-start-apps-from-the-my-apps-portal-2f3b1bae-0e5a-4a86-a33e-876fbd2a4510).
+- You can use Microsoft My Apps. When you select the GitHub tile in the My Apps, this option redirects to GitHub Sign-on URL. For more information about the My Apps, see [Introduction to the My Apps](https://support.microsoft.com/account-billing/sign-in-and-start-apps-from-the-my-apps-portal-2f3b1bae-0e5a-4a86-a33e-876fbd2a4510).
 
 > [!NOTE]
 > If a user has Global Administrator rights in Microsoft Entra ID, they can sign in through the SSO endpoint on your GitHub organization without being added as a member of the enterprise application. They can also self-join the organization without an invite.
