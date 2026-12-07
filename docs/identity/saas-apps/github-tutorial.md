@@ -85,13 +85,13 @@ Follow these steps to enable Microsoft Entra SSO.
    `https://github.com/orgs/<Organization ID>/sso`
 
    > [!NOTE]
-   > Please note that these aren't the real values. You have to update these values with the actual Identifier, Reply URL, and Sign on URL. You can retrieve the organization ID from your GitHub organization's URL. For example:`https://github.com/organizations/<Organization ID>`
+   > Please note that these aren't the real values. You have to update these values with the actual Identifier, Reply URL, and Sign on URL. You can retrieve the organization ID from your GitHub organization's URL. For example: `https://github.com/organizations/<Organization ID>`
 
 1. Your GitHub application expects the SAML assertions in a specific format, which requires you to add custom attribute mappings to your SAML token attributes configuration. The following screenshot shows the list of default attributes, whereas **Unique User Identifier (Name ID)** is mapped with **user.userprincipalname**. GitHub application expects **Unique User Identifier (Name ID)** to be mapped with **user.mail**, so you need to edit the attribute mapping by selecting **Edit** icon and change the attribute mapping.
 
    ![Screenshot that shows the "User Attributes" section with the "Edit" icon selected.](common/edit-attribute.png)
 
-1. On the **Set up Single Sign-On with SAML** page, in the **SAML Signing Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
+1. On the **Set up Single Sign-On with SAML** page, in the **SAML Certificate** section, select **Download** to download the **Certificate (Base64)** from the given options as per your requirement and save it on your computer.
 
    ![The Certificate download link](common/certificate-base64.png)
 
@@ -106,7 +106,7 @@ Follow these steps to enable Microsoft Entra SSO.
 
 1. In a different web browser window, sign into your GitHub Organization as an administrator.
 
-2. Navigate to **Settings** and select **Authentication Security**.
+2. Navigate to **Settings** and select **Authentication security**.
 
    ![Screenshot that shows the GitHub "Organization settings" menu with "Advanced Security" selected.](./media/github-tutorial/authentication-security.png)
 
@@ -122,13 +122,13 @@ Follow these steps to enable Microsoft Entra SSO.
 
    b. In the **Issuer** textbox, paste **Microsoft Entra Identifier** value which you copied previously.
 
-   c. Open the downloaded certificate from Azure Portal in Notepad (or another text editor), paste the content into the **Public Certificate** textbox.
+   c. Open the downloaded certificate in Notepad (or another text editor), paste the content into the **Public Certificate** textbox.
 
    d. Select **Edit** icon to edit the **Signature Method** and **Digest Method** from **RSA-SHA1** and **SHA1** to **RSA-SHA256** and **SHA256** as shown below.
 
    ![Screenshot reading "Your SAML provider is using the RSA-SHA256 Signature Method and the SHA256 Digest Method." where the Signature Method and Digest Method dropdowns are highlighted](./media/github-tutorial/certificate.png)
 
-5. Select **Test SAML configuration** to confirm that no validation failures or errors during SSO.
+5. Select **Test SAML configuration** to confirm that no validation failures or errors occur during SSO.
 
    ![Screenshot that shows the Settings.](./media/github-tutorial/test.png)
 
